@@ -17,8 +17,8 @@ type analog  -- intrinsic,restricted
 	a method call.
 	
 	Generally, a proxy should be tested for good? before
-	it is used when there is a chance that it may be void, 
-	stale, or dead.
+	it is used when there is a chance that it may be void
+	or stale.
 }}
 {
 	general
@@ -27,8 +27,6 @@ type analog  -- intrinsic,restricted
 
 		stale? ()( bool );
 
-		dead? ()( bool );
-
-		good? ()( bool );	-- "not(void? |or| stale? |or| dead? )"
+		good? ()( bool );	-- "not( void? |or| stale? )"
 	}
 }

@@ -28,10 +28,10 @@ type positional<t> [incomplete] from serial<<t>><int>  -- intrinsic
 	index.
 
 	Any positional collection is also a serial collection
-	that can be accessed by an integer cursor.  This allows a
-	positional collection to be used wherever a serial 
-	collection is required.  In particular, any positional 
-	collection can be scanned in a for-each loop.
+	that can be accessed by an integer cursor. The cursor
+	has limited mobility (fixed step size = 1 ), but this 
+	allows positional objects to be scanned in a for-each
+	loop.
 
 }}
 {

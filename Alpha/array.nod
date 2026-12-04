@@ -83,7 +83,8 @@ type array<t> from positional<<t>> -- compatible and conventional per <t>
 
 		shrink [upd];									-- release unused memory
 	}
-	
+
+-- NEED insert array source to bypass abstraction
 
 	general method  -- <t> dependent
 	{

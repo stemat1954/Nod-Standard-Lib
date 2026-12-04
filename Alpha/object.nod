@@ -94,8 +94,6 @@ type object  -- virtual, restricted
 	any known lead object permission and makes the result
 	transient.
 
-	Note:  Generic methods use reserved [app] syntax to 
-	override standard lean calling convention.
 }}
 {
 	general 
@@ -104,7 +102,7 @@ type object  -- virtual, restricted
 
 		not_null? ()( bool );
 
-		renew [term,app];	 
+		renew [term];	 
 		
 
 		get_typeid ()( typeid );	-- copy
@@ -112,14 +110,14 @@ type object  -- virtual, restricted
 		get_addr ()( addr );		-- copy
 
 
-		is<t>? [app]()( bool );  
+		is<t>? ()( bool );  
 
-		is_actual<t>? [app]()( bool ); 
+		is_actual<t>? ()( bool ); 
 
 
 		as_base<t> = <t> prox [eval,upd,init]; -- compile-time
 
-		as<t> [app] = <t> prox;	-- transient, may be void
+		as<t> = <t> prox;	-- transient, may be void
 
 	}
 }
