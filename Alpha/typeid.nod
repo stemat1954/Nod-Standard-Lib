@@ -8,14 +8,21 @@ routine get_typeid<t>( <t> obj )( typeid );
 type typeid -- intrinsic
 {{
 	A typeid is a type identification object.
+	
+	Logically, a typeid is a persistent reference to a
+	type definition.  The binding of a typeid to a type
+	definition is such that a type named t on a page named
+	p in a book named b will always have the same globally
+	unique typeid.
+	
+	Although actual representation is opaque, the logical 
+	representation is (b,p,t). Adhoc type definitions will
+	necessarily	have nested representations.
 
-	The binding of a typeid to a type definition is such
-	that a type named t on a page named p in a book named 
-	b will always have the same globally unique typeid. 
-
-	Although actual representation is opaque, the logical
-	representation is (b,p,t). Adhoc types will necessarily 
-	have a compound name for t.
+	Note: A typeid encapsulates the same information that
+	a fully qualified Nod reference in source code would.
+	However, the actual representation may (and usually
+	does) differ from the equivalent source expression.
 
 	An original typeid can be initiated by copying an obj-
 	ect's typeid using essential method :get_typeid.
@@ -25,9 +32,9 @@ type typeid -- intrinsic
 
 	A typeid is portable.  An exported typeid preserves the
 	unique global identifer (b,p,t) and an imported typeid 
-	will identify the same type across sessions provided the
-	application doesn't refactor or break the (b,p,t) ident-
-	ification.
+	will identify the same type definition across sessions 
+	provided the application doesn't refactor or break the
+	(b,p,t) identification.
 
 	Note:  The application is responsible for ensuring that 
 	imported typeids correctly associate to type definitions
