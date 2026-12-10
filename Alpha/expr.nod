@@ -2,7 +2,7 @@
 page expr in AlphaByNod
 
 
-type expr from positional<ascii> -- intrinsic, conventional
+type expr from positional<ascii> -- intrinsic, compatible, conventional
 {{
 	An expr is a source code literal.
 		

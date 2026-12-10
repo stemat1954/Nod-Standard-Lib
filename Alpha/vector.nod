@@ -69,10 +69,10 @@ type vector<t><#n> from positional<<t>>
 		ltr [upd]( sq_matrix );						-- linear transform 
 		ltr [eval]( sq_matrix )( same_type );	
 
-		atr [upd]( sq_matrix, same_type );			-- affine transform  
-		atr [eval]( sq_matrix, same_type t )( same_type v );	
-		atr [upd]( af_matrix );						
-		atr [eval]( af_matrix )( same_type );	   
+		aft [upd]( sq_matrix, same_type );			-- affine transform  
+		aft [eval]( sq_matrix, same_type t )( same_type v );	
+		aft [upd]( af_matrix );						
+		aft [eval]( af_matrix )( same_type );	   
 	}
 
 

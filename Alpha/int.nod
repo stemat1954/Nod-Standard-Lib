@@ -65,9 +65,9 @@ type int -- elementary, compatible, conventional
 
 		equal? ( int n )( bool );				-- equality
 				
-		before? ( int n )( bool );				-- ordinality ( same as less )
+		before? ( int n )( bool );				-- ordinality (same as less)
 
-		less? ( int n )( bool );				-- cardinality ( same as before )
+		less? ( int n )( bool );				-- cardinality (same as before)
 
 
 		set [upd]( int n );						-- intrinsic replace
@@ -76,63 +76,65 @@ type int -- elementary, compatible, conventional
 		-- arithmetic
 
 		add [upd]( int n );						-- add:  imo := imo + n 
-		add [eval] ( int n )( int x );			
+		add [eval] ( int n )( int m );			
 
 		sub [upd]( int n );						-- subtract: imo := imo - n
-		sub [eval] ( int n )( int x );
+		sub [eval] ( int n )( int m );
 
 		mul [upd]( int n );						-- multiply: imo := imo * n  
-		mul [eval] ( int n )( int x );	
+		mul [eval] ( int n )( int m );	
 
 		div [upd]( int n );						-- divide: imo := imo\n (round-in)
-		div [upd]( int n )( int r );			-- divide: imo := imo\n, r := mod(imo,n) 
-		div [eval]( int n )( int x, int r );	-- divide: x := imo\n (round-in), r := mod(imo,n)
+		div [upd]( int n )( int m );			-- divide: imo := imo\n, r := mod(imo,n) 
+		div [eval]( int n )( int m, int r );	-- divide: x := imo\n (round-in), r := mod(imo,n)
 
 		neg [upd];								-- negate: imo := -imo 
-		neg [eval]()( int x );
+		neg [eval]()( int n );
 
 				
 		-- common  
 
 		sgn [upd];								-- sign: imo := {-1,0,1}
-		sgn [eval]()( int s );
+		sgn [eval]()( int n );
 
 		abs [upd];								-- absolute value:  imo := |imo|
-		abs [eval]()( int y );	
+		abs [eval]()( int n );	
 
-		dis [upd]( int n );						-- distance: imo := |(imo - n)| (aka absolute diff)
-		dis [eval]( int n )( int y );
+		dis [upd]( int n );						-- distance (absolute diff): imo := |(imo - n)| 
+		dis [eval]( int n )( int m );
 
-		atr [upd]( int m, int b );				-- affine transform:  imo := m * imo + b (aka fused multiply add)
-		atr [eval]( int m, int b )( int y );
+		aft [upd]( int m, int b );				-- affine transform (fused multiply add):  imo := m * imo + b 
+		aft [eval]( int m, int b )( int n );
 
 		pow [upd]( int n, int d [opt] );		-- power: imo := imo ^ n/d (default d = 1)
-		pow [eval]( int n, int d [opt] )( int y );  
+		pow [eval]( int n, int d [opt] )( int m );  
 
 		log [upd]( int b );						-- log: imo := log base b of imo
-		log [eval]( int b )( int y );
+		log [eval]( int b )( int n );
 
 
 		-- other
 		
-		inc [upd];								-- increment: imo := imo + 1 
-		inc [eval]()( int x );	
+		incu [upd];								-- inc up: imo := imo + 1 
+		incu [eval]()( int n );	
 
-		dec [upd];								-- decrement: imo := imo - 1 
-		dec [eval]()( int x );
+		incd [upd];								-- inc down: imo := imo - 1 
+		incd [eval]()( int n );
 
-		inf [upd];								-- inflate: imo := imo + sgn(imo) (to infinity)
-		inf [eval]()( int x );
+		inco [upd];								-- inc out: imo := imo + sgn(imo) (toward infinity)
+		inco [eval]()( int n );
 
-		def [upd];								-- deflate: imo := imo - sgn(imo) (to zero)
-		def [eval]()( int x );
+		inci [upd];								-- inc in: imo := imo - sgn(imo) (toward zero)
+		inci [eval]()( int n );
 
 		mod [upd]( int n );						-- modulo: imo := remainder of imo \ n
-		mod [eval]( int n )( int y );	
+		mod [eval]( int n )( int m );	
 
-		sp2 [upd]( int n );						-- scale by power of 2: imo := "imo * pow( 2, n )" 
-		sp2 [eval]( int n )( int x );
-
+		asl [upd]( int n );						-- arithmetic shift left (mul by power of 2): imo := imo * 2^n 
+		asl [eval]( int n )( int m );
+				
+		asr [upd]( int n );						-- arithmetic shift right (div by power of 2): imo := imo / 2^n 
+		asr [eval]( int n )( int m );
 	}
 }
 

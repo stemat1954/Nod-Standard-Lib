@@ -49,9 +49,9 @@ type fp2 -- elementary, compatible, conventional
 	{
 		begin ( expr vex [opt] );				-- description, default = 0
 
-		begin ( fp2 n );						-- copy
+		begin ( fp2 x );						-- copy
 
-		begin ( fp10 n );						-- fp10 conversion
+		begin ( fp10 x );						-- fp10 conversion
 
 		begin ( int n );						-- int conversion
 
@@ -63,29 +63,29 @@ type fp2 -- elementary, compatible, conventional
 		store ( medium [upd], expr fex );		-- mediate
 
 
-		equal? ( fp2 n )( bool );				-- equality
+		equal? ( fp2 x )( bool );				-- equality
 		
-		before? ( fp2 n )( bool );				-- ordinality (same as less?)
+		before? ( fp2 x )( bool );				-- ordinality (same as less?)
 
-		less? ( fp2 n )( bool );				-- cardinality (same as before?)
+		less? ( fp2 x )( bool );				-- cardinality (same as before?)
 
 
-		set [upd]( fp2 n );						-- intrinsic replace
+		set [upd]( fp2 x );						-- intrinsic replace
 
 		
 		-- arithmetic
 		
-		add [upd]( fp2 n );						-- add: imo := imo + n 
-		add [eval]( fp2 n )( fp2 x );	
+		add [upd]( fp2 x );						-- add: imo := imo + n 
+		add [eval]( fp2 x )( fp2 y );	
 
-		sub [upd]( fp2 n );						-- subtract: imo := imo - n 
-		sub [eval]( fp2 n )( fp2 x );
+		sub [upd]( fp2 x );						-- subtract: imo := imo - n 
+		sub [eval]( fp2 x )( fp2 y );
 
-		mul [upd]( fp2 n );						-- multiply: imo := imo * n
-		mul [eval]( fp2 n )( fp2 x );		
+		mul [upd]( fp2 x );						-- multiply: imo := imo * n
+		mul [eval]( fp2 x )( fp2 y );		
 
-		div [upd]( fp2 n );						-- divide: imo := imo / n 
-		div [eval]( fp2 n )( fp2 x );
+		div [upd]( fp2 x );						-- divide: imo := imo / n 
+		div [eval]( fp2 x )( fp2 y );
 			
 		neg [upd];								-- negate: imo := -imo 
 		neg [eval]()( fp2 x );
@@ -96,52 +96,52 @@ type fp2 -- elementary, compatible, conventional
 		sgn [eval]()( int n );					-- sign:  n := {-1,0,1}
 
 		abs [upd];								-- abs value: imo := |imo|
-		abs [eval]()( fp2 y );
+		abs [eval]()( fp2 x );
 
-		dis [upd]( fp2 n );						-- distance: imo := |(imo - n)| (aka absolute diff)
-		dis [eval]( fp2 n )( fp2 y );
+		dis [upd]( fp2 x );						-- distance: imo := |(imo - n)| (aka absolute diff)
+		dis [eval]( fp2 x )( fp2 y );
 
-		atr [upd]( fp2 m, fp2 b );				-- affine transform: imo := ( m * imo ) + b  (aka fused multiply add) 
-		atr [eval]( fp2 m, fp2 b )( fp2 y );
+		aft [upd]( fp2 m, fp2 b );				-- affine transform: imo := ( m * imo ) + b  (aka fused multiply add) 
+		aft [eval]( fp2 m, fp2 b )( fp2 x );
 
 		pow [upd]( int n, int d [opt] );		-- power: imo := imo ^ (n/d) (rational exponent) (default d = 1)
-		pow [eval]( int n, int d [opt] )( fp2 y );
+		pow [eval]( int n, int d [opt] )( fp2 x );
 
-		pow [upd]( fp2 n );						-- power: imo := imo ^ n (real exponent) 
-		pow [eval]( fp2 n )( fp2 y );
+		pow [upd]( fp2 x );						-- power: imo := imo ^ n (real exponent) 
+		pow [eval]( fp2 x )( fp2 y );
 
 		log [upd]( fp2 b [opt] );				-- log: imo := log base b of imo ( default b = euler's number, i.e. natural log)
-		log [eval]( fp2 b [opt] )( fp2 y );
+		log [eval]( fp2 b [opt] )( fp2 x );
 
 
 		-- other
 
-		sp2 [upd]( int n );						-- scale by power 2: imo := imo * ( 2 ^ n ) 
-		sp2 [eval]( int n )( fp2 x );
+		aex [upd]( int n );						-- add exponent: imo := imo * ( 2 ^ n )
+		aex [eval]( int n )( fp2 x );
 
 		rpu [upd]( fp2 p [opt] );				-- round to precision, adjust up (more) (default p = 1.0)
 		rpu [eval]( fp2 p [opt] )( fp2 x );
-		rpu [eval]()( int x );					-- p = 1.0, int output
+		rpu [eval]()( int n );					-- p = 1.0, int output
 
 		rpd [upd]( fp2 p [opt] );				-- round to precision, adjust down (less)
 		rpd [eval]( fp2 p [opt] )( fp2 x );
-		rpd [eval]()( int x );
+		rpd [eval]()( int n );
 
 		rpi [upd]( fp2 p [opt] );				-- round to precision, adjust in (toward zero)
 		rpi [eval]( fp2 p [opt] )( fp2 x );
-		rpi [eval]()( int x );
+		rpi [eval]()( int n );
 
 		rpo [upd]( fp2 p [opt] );				-- round to precision, adjust out (away from zero)
 		rpo [eval]( fp2 p [opt] )( fp2 x );
-		rpo [eval]()( int x );
+		rpo [eval]()( int n );
 		
 		rpn [upd]( fp2 p [opt] );				-- round to precision, adjust near (closest with .5 round out)
 		rpn [eval]( fp2 p [opt] )( fp2 x );	
-		rpn [eval]()( int x );	
+		rpn [eval]()( int n );	
 
-		rpn [upd]( fp2 p [opt] ) with helper ( fp2 v, fp2 p )( fp2 x );	-- round to precision, adjust near (closest with .5 helper) 
-		rpn [eval]( fp2 p [opt] )( fp2 x ) with helper ( fp2 v, fp2 p )( fp2 x );
-		rpn [eval]()( int x ) with helper ( fp2 v, fp2 p )( fp2 x );
+		rpn [upd]( fp2 p [opt] ) with helper ( fp2 x, fp2 p )( fp2 y );	-- round to precision, adjust near (closest with .5 helper) 
+		rpn [eval]( fp2 p [opt] )( fp2 x ) with helper ( fp2 x, fp2 p )( fp2 y );
+		rpn [eval]()( int n ) with helper ( fp2 x, fp2 p )( fp2 y );
 	
 	}
 
@@ -176,29 +176,29 @@ type fp10 -- elementary, compatible, conventional
 		store ( medium [upd], expr fex );		-- mediate
 
 
-		equal? ( fp10 n )( bool );			-- equality
+		equal? ( fp10 x )( bool );			-- equality
 		
-		before? ( fp10 n )( bool );			-- ordinality (same as less?)
+		before? ( fp10 x )( bool );			-- ordinality (same as less?)
 
-		less? ( fp10 n )( bool );			-- cardinality (same as before?)
+		less? ( fp10 x )( bool );			-- cardinality (same as before?)
 
 		
-		set [upd]( fp10 n );					-- intrinsic replace
+		set [upd]( fp10 x );					-- intrinsic replace
 
 		
 		-- arithmetic
 
-		add [upd]( fp10 n );					-- add: imo := imo + n 
-		add [eval]( fp10 n )( fp10 x );	
+		add [upd]( fp10 x );					-- add: imo := imo + x 
+		add [eval]( fp10 x )( fp10 y );	
 
-		sub [upd]( fp10 n );					-- subtract: imo := imo - n 
-		sub [eval]( fp10 n )( fp10 x );
+		sub [upd]( fp10 x );					-- subtract: imo := imo - x 
+		sub [eval]( fp10 x )( fp10 y );
 
-		mul [upd]( fp10 n );					-- multiply: imo := imo * n
-		mul [eval]( fp10 n )( fp10 x );		
+		mul [upd]( fp10 x );					-- multiply: imo := imo * x
+		mul [eval]( fp10 x )( fp10 y );		
 
-		div [upd]( fp10 n );					-- divide: imo := imo / n 
-		div [eval]( fp10 n )( fp10 x );
+		div [upd]( fp10 x );					-- divide: imo := imo / x 
+		div [eval]( fp10 x )( fp10 y );
 			
 		neg [upd];								-- negate: imo := -imo 
 		neg [eval]()( fp10 x );
@@ -209,36 +209,36 @@ type fp10 -- elementary, compatible, conventional
 		sgn [eval]()( int n );					-- sign:  n := {-1,0,1}
 
 		abs [upd];								-- abs value: imo := |imo|
-		abs [eval]()( fp10 y );
+		abs [eval]()( fp10 x );
 
-		dis [upd]( fp10 n );					-- distance: imo := |(imo - n)| (aka absolute diff)
-		dis [eval]( fp10 n )( fp10 y );
+		dis [upd]( fp10 x );					-- distance: imo := |(imo - x)| (aka absolute diff)
+		dis [eval]( fp10 x )( fp10 x );
 
-		atr [upd]( fp10 m, fp10 b );			-- affine transform: imo := ( m * imo ) + b  (aka fused multiply add) 
-		atr [eval]( fp10 m, fp10 b )( fp10 y );
+		aft [upd]( fp10 m, fp10 b );			-- affine transform: imo := ( m * imo ) + b  (aka fused multiply add) 
+		aft [eval]( fp10 m, fp10 b )( fp10 x );
 
 		pow [upd]( int n, int d [opt] );		-- power: imo := imo ^ (n/d) (rational exponent) (default d = 1)
-		pow [eval]( int n, int d [opt] )( fp10 y );
+		pow [eval]( int n, int d [opt] )( fp10 x );
 
-		pow [upd]( fp10 n );					-- power: imo := imo ^ n (real exponent)
-		pow [eval]( fp10 n )( fp10 y );
+		pow [upd]( fp10 x );					-- power: imo := imo ^ x (real exponent)
+		pow [eval]( fp10 x )( fp10 y );
 
 		log [upd]( fp10 b [opt] );				-- log: imo := log base b of imo (default b = euler's number, e.g, natural log)
-		log [eval]( fp10 b [opt] )( fp10 y );
+		log [eval]( fp10 b [opt] )( fp10 x );
 		
 
 		-- other
 
-		sp10 [upd]( int n );					-- scale by power of 10: imo := imo * ( 10 ^ n ) 
-		sp10 [eval]( int n )( fp10 x );
+		aex [upd]( int n );						-- add exponent: imo := imo * ( 2 ^ n ) 
+		aex [eval]( int n )( fp10 x );
 
 		rpu [upd]( fp10 p [opt] );				-- round to precision, adjust up (more) (default p = 1.0)
 		rpu [eval]( fp10 p [opt] )( fp10 x );
-		rpu [eval]()( int x );					-- p = 1.0, int output
+		rpu [eval]()( int n );					-- p = 1.0, int output
 
 		rpd [upd]( fp10 p [opt] );				-- round to precision, adjust down (less)
 		rpd [eval]( fp10 p [opt] )( fp10 x );
-		rpd [eval]()( int x );
+		rpd [eval]()( int n );
 
 		rpi [upd]( fp10 p [opt] );				-- round to precision, adjust in (toward zero)
 		rpi [eval]( fp10 p [opt] )( fp10 x );
@@ -246,15 +246,15 @@ type fp10 -- elementary, compatible, conventional
 
 		rpo [upd]( fp10 p [opt] );				-- round to precision, adjust out (away from zero)
 		rpo [eval]( fp10 p [opt] )( fp10 x );
-		rpo [eval]()( int x );
+		rpo [eval]()( int n );
 		
 		rpn [upd]( fp10 p [opt] );				-- round to precision, adjust near (closest with .5 round out)
 		rpn [eval]( fp10 p [opt] )( fp10 x );	
-		rpn [eval]()( int x );	
+		rpn [eval]()( int n );	
 
-		rpn [upd]( fp10 p [opt] ) with helper ( fp10 v, fp10 p )( fp10 x );	-- round to precision, adjust near (closest with .5 helper) 
-		rpn [eval]( fp10 p [opt] )( fp10 x ) with helper ( fp10 v, fp10 p )( fp10 x );
-		rpn [eval]()( int x ) with helper ( fp10 v, fp10 p )( fp10 x );
+		rpn [upd]( fp10 p [opt] ) with helper ( fp10 x, fp10 p )( fp10 y );	-- round to precision, adjust near (closest with .5 helper) 
+		rpn [eval]( fp10 p [opt] )( fp10 x ) with helper ( fp10 x, fp10 p )( fp10 y );
+		rpn [eval]()( int n ) with helper ( fp10 x, fp10 p )( fp10 y );
 	}
 }
 
