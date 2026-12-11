@@ -101,7 +101,7 @@ type array<t> from positional<<t>>
 		begin ( positional<<t>> source, int i [opt], int q [opt] );			-- positional<t>, copy <t>
 		begin<xt> ( positional<<xt>> other ) with copier ( <xt> )( <t> );	-- positonal<xt>, convert <xt>
 
-		begin<c> ( serial<<t>><<c>> source, int i [opt], int q [opt] );									-- serial<t><c>, copy <t>
+		begin<c> ( serial<<t>><<c>> source, int i [opt], int q [opt] );			-- serial<t><c>, copy <t>
 		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	-- serial<xt><c>, convert <xt>
 
 		begin ( medium [upd], expr fex )()( extra );				-- mediate

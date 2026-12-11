@@ -15,10 +15,15 @@ type lot<t>  -- compatible, portable
 	low-cost.
 
 	All platform types have copy methods, and some have 
-	copy conversion methods. Generally, if a copy method is
-	provided, so is a copy-conversion method. Conversion
-	methods use the platform type conversion method.  There
-	is no provision or reason for a conversion helper routine.
+	copy conversion methods.
+	
+	Generally, if a source copy method is provided, so is 
+	a source copy-conversion method. Conversion	methods use
+	the platform type conversion method, so there is no 
+	provision or reason for conversion helper routines.
+
+	Note: Copying a source of the same type is always 
+	ok for platform types, but conversions are limited.
 }}
 {
 	general method 
@@ -58,26 +63,26 @@ type lot<t>  -- compatible, portable
 
 		-- insert one obj
 
-		insert [upd]( <<t>> obj );		-- end, copy 
-		insert<xt> [upd]( <<xt>> obj );	-- end, convert 
+		insert [upd]( <<t>> obj );		-- end, copy <t>
+		insert<xt> [upd]( <<xt>> obj );	-- end, convert <xt>
 
-		insert [upd]( int i, <<t>> obj );		-- at i, copy 
-		insert<xt> [upd]( int i, <<xt>> obj );	-- at i, convert 
+		insert [upd]( int i, <<t>> obj );		-- at i, copy <t>
+		insert<xt> [upd]( int i, <<xt>> obj );	-- at i, convert <xt> 
 
 
 		-- insert from source: at i (end), q (max) objs, from positional j (zero) or serial first 
 
-		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t> copy
-		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt> conversion
+		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t>, copy <t>
+		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt>, convert <xt>
 
-		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#> copy
-		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#> conversion
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#>, copy <t>
+		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#>, convert <xt>
 
-		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t> copy
-		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );		-- positional<xt> conversion
+		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t>, copy <t>
+		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );		-- positional<xt>, convert <xt>
 
-		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t> copy
-		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial <xt> conversion
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t><c>, copy <t>
+		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial<xt><c>, convert <xt>
 
 	
 		-- replace one obj
@@ -91,22 +96,22 @@ type lot<t>  -- compatible, portable
 
 		-- replace from source: at i (last), q (max) objs, from positional j (zero) or serial first 
 
-		replace [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t> copy
-		replace<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt> conversion
+		replace [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t>, copy <t>
+		replace<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt>, convert <xt>
 
-		replace<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#> copy
-		replace<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#> conversion
+		replace<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#>, copy <t>
+		replace<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#>, convert <xt>
 
-		replace [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t> copy
-		replace<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );	-- positional<xt> conversion
+		replace [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t>, copy <t>
+		replace<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );	-- positional<xt>, convert <xt>
 
-		replace<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t> copy
-		replace<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial <xt> conversion
+		replace<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t><c>, copy <t>
+		replace<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial<xt><c>, convert <xt>
 
-		replace [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );		-- array<t> take
-		replace<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );-- array<t><#> take
-		replace [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );	-- positional<t> take
-		replace<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );			-- serial<t><c> take
+		replace [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );		-- array<t>, take <t>
+		replace<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );-- array<t><#>, take <t>
+		replace [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );	-- positional<t>, take <t>
+		replace<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );			-- serial<t><c>, take <t>
 
 
 		-- delete 
