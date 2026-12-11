@@ -90,9 +90,8 @@ type int -- elementary, compatible, conventional
 
 		neg [upd];								-- negate: imo := -imo 
 		neg [eval]()( int n );
-
-				
-		-- common  
+						
+		-- other numeric
 
 		sgn [upd];								-- sign: imo := {-1,0,1}
 		sgn [eval]()( int n );
@@ -113,7 +112,7 @@ type int -- elementary, compatible, conventional
 		log [eval]( int b )( int n );
 
 
-		-- other
+		-- other int
 		
 		incu [upd];								-- inc up: imo := imo + 1 
 		incu [eval]()( int n );	
@@ -121,20 +120,20 @@ type int -- elementary, compatible, conventional
 		incd [upd];								-- inc down: imo := imo - 1 
 		incd [eval]()( int n );
 
-		inco [upd];								-- inc out: imo := imo + sgn(imo) (toward infinity)
-		inco [eval]()( int n );
-
 		inci [upd];								-- inc in: imo := imo - sgn(imo) (toward zero)
 		inci [eval]()( int n );
 
+		inco [upd];								-- inc out: imo := imo + sgn(imo) (toward infinity)
+		inco [eval]()( int n );
+			
 		mod [upd]( int n );						-- modulo: imo := remainder of imo \ n
 		mod [eval]( int n )( int m );	
 
-		asl [upd]( int n );						-- arithmetic shift left (mul by power of 2): imo := imo * 2^n 
-		asl [eval]( int n )( int m );
+		mp2 [upd]( int n );						-- mul by power of 2: imo := imo * 2^n (binary left shift)
+		mp2 [eval]( int n )( int m );
 				
-		asr [upd]( int n );						-- arithmetic shift right (div by power of 2): imo := imo / 2^n 
-		asr [eval]( int n )( int m );
+		dp2 [upd]( int n );						-- div by power of 2: imo := imo / 2^n (binary right shift)
+		dp2 [eval]( int n )( int m );
 	}
 }
 

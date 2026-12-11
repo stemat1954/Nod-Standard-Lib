@@ -5,9 +5,10 @@ page array in AlphaByNod
 	array<t>
 	array<t><#>
 
-	An array is an ordered collection of homogenous
-	objects. Objects are uniform and logically positional
-	in memory. <t> is the symbolic object type.
+	An array is an ordered collection of homogenous	objects. 
+	Objects are uniform and logically positional in memory.
+
+	<t> is the symbolic object type.
 
 	An array can be configured for any type <t> but some
 	methods are type dependent.
@@ -24,20 +25,19 @@ page array in AlphaByNod
 	is invalid. A valid index is between zero and count
 	(inclusive).  index = count is a valid insertion index.
 
-	Arrays derive from positional<t> which in turn 
-	derives from serial<t><int>.  Thus, they can be 
-	iterated in a for-each loop.
+	Arrays derive from positional<t> which in turn derives
+	from serial<t><int>.  Thus, they can be iterated in a 
+	for-each loop.
 
-	Any serial<t> collection can be used as a source
-	for array objects.
+	Any serial<t> collection can be used as a source for 
+	array objects.
 
-	Note:  See alpha\lot<t> for an alternative homo-
-	geneous collection when the number of items is
-	very large.
+	Note:  See alpha\lot<t> as an alternative for large 
+	collections	of compatible objects.
 }}
 
 
-type array<t> from positional<<t>> -- compatible and conventional per <t>
+type array<t> from positional<<t>> 
 {{
 	Taking the contents of another array leaves the other
 	array empty.
@@ -56,18 +56,11 @@ type array<t> from positional<<t>> -- compatible and conventional per <t>
 
 }}
 {
-	nom type same_type = array<<t>>;
-
-	nom type serial<c> = serial<<t>><<c>>;
-
-	nom type positional = positional<<t>>;
-
-
 	general method 
 	{
 		begin ( int reserve [opt] ); 
 
-		begin ( same_type other [upd] );				-- take 
+		begin ( array<<t>> other [upd] );				-- take 
 				
 		count [eval]()( int q );						-- not abstract
 
@@ -84,31 +77,53 @@ type array<t> from positional<<t>> -- compatible and conventional per <t>
 		shrink [upd];									-- release unused memory
 	}
 
--- NEED insert array source to bypass abstraction
-
 	general method  -- <t> dependent
 	{
-		begin<c> ( serial<<c>> source );									-- with <t> copy
-		begin<c> ( serial<<c>> source ) with copier ( <t> )( <t> );			-- with copier
+		begin ( array<<t>> other );										-- array<t> 
+		begin<xt> ( array<<xt>> other ) with copier ( <xt> )( <t> );	
 
-		begin ( medium [upd], expr fex )()( extra );						-- mediate
-		store [eval]( medium [upd], expr fex )()( extra );					-- mediate
+		begin<#> ( array<<t>><<#>> source );							-- array<t><#>
+		begin<xt><#> ( array<<xt>><<#>> source ) with copier ( <xt> )( <t> );
 
-		insert [upd]( int i [opt], positional source, int q [opt], int j [opt] );								-- with <t> copy: at i (end), q (all) objs from source at j (zero) 
-		insert [upd]( int i [opt], positional source, int q [opt],int j [opt] ) with copier ( <t> )( <t> );		-- with copier:  ditto
-		insert [upd]( int i [opt], positional source [upd], int q [opt], int j [opt] );							-- with <t> take: ditto
-		insert [upd]( int i [opt], positional source [upd], int q [opt], int j [opt] ) with taker ( <t> [upd] )( <t> );	-- with taker:  ditto
+		begin ( lot<<t>> source );										-- lot<t>
+		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );
 
-		insert<c> [upd]( int i [opt], serial<<c>> source, int q [opt] );										-- with <t> copy: at i (end), q (all) objs from source 
-		insert<c> [upd]( int i [opt], serial<<c>> source, int q [opt] ) with copier ( <t> )( <t> );				-- with copier:  ditto
-		insert<c> [upd]( int i [opt], serial<<c>> source [upd], int q [opt] );									-- with <t> take: ditto
-		insert<c> [upd]( int i [opt], serial<<c>> source [upd], int q [opt] ) with taker ( <t> [upd] )( <t> );	-- with taker:  ditto
+		begin ( positional<<t>> source );								-- positional<t>
+		begin<xt> ( positional<<xt>> other ) with copier ( <xt> )( <t> );	
 
-		copy [eval]( int i [opt] )( <t> obj );									-- with <t> copy: one obj at i (end) to obj
-		copy [eval]( int i [opt] )( <t> obj ) with copier ( <t> )( <t> );		-- with copier: ditto
+		begin<c> ( serial<<t>><<c>> source );								-- serial<t>
+		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	
 
-		take [upd]( int i [opt] )( <t> obj );									-- with <t> taker: one obj at i (end) to obj
-		take [upd]( int i [opt] )( <t> obj ) with taker ( <t> [upd] )( <t> );	-- with taker: ditto
+		begin ( medium [upd], expr fex )()( extra );				-- mediate
+		store [eval]( medium [upd], expr fex )()( extra );			-- mediate
+
+		-- insert at i (end), q (all) objs from source at positional j (zero) or serial first 
+
+		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );									-- array<t>, copy
+		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt>, copy
+
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );									-- array<t><#>, copy
+		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt><#>, copy
+		
+		insert [upd]( int i [opt], lot<<t>> source, int q [opt], int j [opt] );										-- lot<t>, copy
+		insert<xt> [upd]( int i [opt], lot<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- lot<xt>, copy
+
+		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );									-- positional<t>, copy 
+		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- positional<xt>, copy
+
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );										-- serial<t><c>, copy 
+		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] ) with copier ( <xt> )( <t> );		-- serial<xt><c>, copy
+
+		insert [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );				-- array<t>, take
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );		-- array<t><#>, take
+		insert [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );		-- positional<t>, take
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );					-- serial <t><c>, take
+
+
+		copy [eval]( int i [opt] )( <t> obj );									-- one obj at i (end) to output <t>
+		copy<xt> [eval]( int i [opt] )( <xt> obj ) with copier ( <t> )( <xt> );	-- ditto to output <xt>
+
+		take [upd]( int i [opt] )( <t> obj );									-- one obj at i (end) to output <t>
 
 		rank ( <t> )( int i, bool unique );										 -- find ordered insertion point, with <t> :before?
 		rank ( <t> )( int i, bool unique ) with sorter ( <t> a, <t> b )( bool ); -- ditto, with sorter
@@ -123,38 +138,57 @@ type array<t> from positional<<t>> -- compatible and conventional per <t>
 }
 
 
-
-type array<t><#> from positional<<t>> -- compatible and conventional per <t>
+type array<t><#> from positional<<t>>
 {{
 	Fixed size array.
 
-	Taking the contents of another fixed size array leaves
-	the other array with all objects null.
+	Initiating with a source transfers objects from the source
+	until the array is full or the source is exhausted.	If
+	the source is exhausted first, remaining objects are null.
+
+	Most initiators depend on <t> copy or take.
+
+	Taking the contents of another fixed size array of the same 
+	type does not depend on <t> and leaves the other array with 
+	all objects null.
 }}
 {
-	nom type same_type = array<<t>><<#>>;
-
-	nom type serial<c> = serial<<t>><<c>>;
-
 	general 
 	{
 		begin;									-- all objects null
 		
-		begin ( same_type other [upd] );		-- take 
+		begin ( array<<t>><<#>> other [upd] );	-- take other 
 
-		use ( int i ) = <t> prox [eval,init];  -- not abstract
+		count ()( int q );						-- not abstract
+
+		use ( int i ) = <t> prox [eval,init];	-- not abstract
 	}
 
 	general -- <t> dependent
 	{
-		begin ( <t> seed );											-- with <t> copy
-		begin ( <t> seed ) with copier ( <t> )( <t> );				-- with copier
+		begin ( <t> seed );						-- copy seed to all
 
-		begin<c> ( serial<<c>> source );							-- with <t> copy
-		begin<c> ( serial<<c>> source ) with copier ( <t> )( <t> );	-- with copier
+		begin ( array<<t>><<#>> source );										-- array<t><#>, copy
+		begin<xt><#x> ( array<<xt>><<#x>> source ) with copier ( <xt> )( <t> );	-- array<xt><#x>, copy
 
-		begin ( medium [upd], expr fex )()( extra );				-- mediate
-		store ( medium [upd], expr fex )()( extra );				-- mediate
+		begin ( array<<t>> source );										-- array<t>, copy
+		begin<xt> ( array<<xt>> source ) with copier ( <xt> )( <t> );		-- array<xt>, copy
+
+		begin ( lot<<t>> source );											-- lot<t>, copy
+		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );			-- lot<xt>, copy
+
+		begin ( positional<<t>> source );									-- positional<t>, copy
+		begin<xt> ( positional<<xt>> source ) with copier ( <xt> )( <t> );	-- positional<xt>, copy
+
+		begin<c> ( serial<<t>><<c>> source );									-- serial<t><c>, copy
+		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	-- serial<xt><c>, copy
+
+		begin ( array<<t>> source [upd] );						-- array<t>, take
+		begin ( positional<<t>> source [upd] );					-- positional<t>, take
+		begin<c> ( serial<<t>><<c>> source [upd] );				-- serial<t><c>, take
+
+		begin ( medium [upd], expr fex )()( extra );			-- mediate
+		store ( medium [upd], expr fex )()( extra );			-- mediate
 	}
 
 	abstract method in positional<<t>>

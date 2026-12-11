@@ -75,15 +75,15 @@ type cplx
 		neg [eval]()( cplx x );
 
 
-		-- common 
+		-- other numeric 
 
-		abs [upd];								-- abs value: imo := |imo| (aka modulus)
+		abs [upd];								-- abs value (modulus): imo := |imo| 
 		abs [eval]()( cplx y );					-- imaginary part = 0
 
-		dis [upd]( cplx n );					-- distance: imo := |(imo - n)| (aka absolute diff)
+		dis [upd]( cplx n );					-- distance (absolute diff): imo := |(imo - n)| 
 		dis [eval]( cplx n )( cplx y );			-- imaginary part = 0
 
-		aft [upd]( cplx m, cplx b );			-- affine transform: imo := ( m * imo ) + b  (aka fused multiply add) 
+		aft [upd]( cplx m, cplx b );			-- affine transform (fused multiply add): imo := ( m * imo ) + b   
 		aft [eval]( cplx m, cplx b )( cplx y );
 
 		pow [upd]( int n, int d [opt] );		-- power: imo := imo ^ (n/d) (rational exponent) (default d = 1)
@@ -102,7 +102,7 @@ type cplx
 		log [eval]( cplx b )( cplx y );
 
 
-		-- special 
+		-- other complex 
 
 		
 		cnj	[upd];								-- conjugate: (negate imaginary part)

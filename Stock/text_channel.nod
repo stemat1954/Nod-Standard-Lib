@@ -35,7 +35,7 @@ page text_channel in StockByNod
 			read_channel_chr( *reader, *ed )( error );
 			if ( "not_null?( error )" ) escape;
 
-			need:dec;
+			need:incd;
 			if ( "need |=| zero" ) escape;
 		}
 	}

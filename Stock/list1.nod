@@ -259,7 +259,7 @@ type list1 from serial<node1><cursor1>
 				imo:get_next()( link1 nl );
 				if ( "null?( nl )" ) escape;
 				imo.current := nl;
-				if ( qo:inc:equal?( qi )( =bool ) ) escape;
+				if ( qo:incu:equal?( qi )( =bool ) ) escape;
 			}
 		}
 				

@@ -204,7 +204,7 @@ type editor from medium
 			loop ( "( q2 |<| ~q ) |and| not( rp_end?( other ) )" )
 			{
 				int n:begin( *other, other.codepoint_fex ):store( *imo, imo.codepoint_fex );
-				q2:inc;
+				q2:incu;
 			}
 		}
 
@@ -217,7 +217,7 @@ type editor from medium
 			loop ( "( q2 |<| ~q ) |and| not( rp_end?( imo ) )" )
 			{
 				int n:begin( *imo, imo.codepoint_fex ):store( *other, other.codepoint_fex );
-				q2:inc;
+				q2:incu;
 			}
 		}
 
@@ -360,7 +360,7 @@ type editor from medium
 			{
 				loop ( "( n2 |<| n ) |and| not( rp_end?( imo ) )" )
 				{	
-					n2:inc;
+					n2:incu;
 					imo:inc_rp;
 				}
 			}
@@ -368,7 +368,7 @@ type editor from medium
 			{
 				loop ( "( n2 |>| n ) |and| not( rp_end?( imo ) )" )
 				{	
-					n2:dec;
+					n2:incd;
 					imo:dec_rp;
 				}
 			}
@@ -500,7 +500,7 @@ type editor from medium
 				int xn:begin( *imo, imo.codepoint_fex );  -- int:fread
 				arr:insert:begin( xn );
 				if ( "rp_end?( imo )" ) return;
-				n:inc;
+				n:incu;
 			}
 		}
 
@@ -587,11 +587,11 @@ type editor from medium
 				helper( *ped, c, d, imo.codepoint_fex )( ok ); 
 				if ( "not_null?( ok )" ) escape;   
 
-				q:inc; -- result pending
+				q:incu; -- result pending
 			}
 
 			if ( "null?( ok )" ) ok:begin( false )
-			else if ( ok ) q:inc; -- account for final match
+			else if ( ok ) q:incu; -- account for final match
 		}
 		
 
@@ -627,7 +627,7 @@ type editor from medium
 			{
 				loop
 				{
-					imo:set_rp( rp:dec );
+					imo:set_rp( rp:incd );
 
 					word8 w:begin( *imo, 'b' );
 					if ( "( w |and| xC0 ) |not=| x80" ) escape;		-- if not 10xx xxxx
@@ -664,7 +664,7 @@ type editor from medium
 			{
 				word8 w:begin( *imo, 'b' );
 				if ( "w |<| x80" )					-- 0xxx xxxx
-					rp:inc
+					rp:incu
 				else if ( "is_zero?( w |and| x20 )" )	-- 110x xxxx
 					rp:add( two )
 				else if ( "is_zero?( w |and| x10 )" )	-- 1110 xxxx

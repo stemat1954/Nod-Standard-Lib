@@ -3,35 +3,49 @@ page lot in AlphaByNod
 type lot<t>  -- compatible, portable
 {{
 	A lot<t> is similar to an array<t> except <t> must be 
-	an elementary alpha type.
+	a compatible platform type.
 
-	Lots are suitable for holding a large number of element-
-	ary objects	because accessor methods aren't provided and
-	the overhead associated with regular individual objects
-	is eliminated.  
+	Lots are suitable for holding a large number of objects
+	when direct access is not required, but C compatibilty
+	is. Overhead associated with regular individual objects
+	is eliminated and accessor methods are not provided.  
 
-	Note: Copy methods are the only way to transfer regular
-	objects in and out of a lot<t>.  Copying elementary obj-
-	ects is relatively low-cost.
+	Note: Copy methods are the only way to transfer to and 
+	from a lot<t>. Copying platform objects is relatively 
+	low-cost.
 
-	Elementary types are also compatible types and thus a 
-	lot<t> is also compatible (they correspond to C arrays).
+	All platform types have copy methods, and some have 
+	copy conversion methods. Generally, if a copy method is
+	provided, so is a copy-conversion method. Conversion
+	methods use the platform type conversion method.  There
+	is no provision or reason for a conversion helper routine.
 }}
 {
-	nom type same_type = lot<<t>>;
-
-	nom type serial<c> = serial<<t>><<c>>;
-
-	nom type positional = positional<<t>>;
-
-
 	general method 
 	{
-		begin ( int reserve [opt] ); 
+		begin ( int reserve [opt] );				-- empty
 
-		begin ( same_type other [upd] );				-- take 
+		begin ( lot<<t>> other [upd] );				-- take
 
-		begin<c> ( serial<<c>> source );				-- copy
+		begin ( lot<<t>> other );					-- lot<t> copy 
+
+		begin<xt> ( lot<<xt>> other );				-- lot<xt> conversion
+
+		begin ( array<<t>> source );				-- array<t> copy
+		
+		begin<xt> ( array<<xt>> source );			-- array<xt> conversion
+
+		begin<#> ( array<<t>><<#>> source );		-- array<t><#> copy
+		
+		begin<xt><#> ( array<<xt>><<#>> source );	-- array<xt><#> conversion
+
+		begin ( positional<<t>> source );			-- positional<t> copy
+		
+		begin<xt> ( positional<<xt>> source );		-- positional<xt> conversion
+
+		begin<c> ( serial<<t>><<c>> source );		-- serial<t> copy
+
+		begin<xt><c> ( serial<<xt>><<c>> source );	-- serial<xt> conversion
 
 		
 		begin ( medium [upd], expr fex )()( extra );		-- mediate
@@ -42,28 +56,72 @@ type lot<t>  -- compatible, portable
 		count [eval]()( int q );					
 
 
-		insert [upd]( int i [opt], <<t>> obj );										-- 1 obj at i (end)
+		-- insert one obj
 
-		insert [upd]( int i [opt], positional source, int q [opt], int j [opt] );	-- positional copy: at i (end), q (all) objs from source at j (zero) 
+		insert [upd]( <<t>> obj );		-- end, copy 
+		insert<xt> [upd]( <<xt>> obj );	-- end, convert 
 
-		insert<c> [upd]( int i [opt], serial<<c>> source, int q [opt] );			-- serial copy: at i (end), q (all) objs from source 
+		insert [upd]( int i, <<t>> obj );		-- at i, copy 
+		insert<xt> [upd]( int i, <<xt>> obj );	-- at i, convert 
 
 
-		replace [upd]( int i [opt], <<t>> obj );									-- 1 obj at i (end)
+		-- insert from source: at i (end), q (max) objs, from positional j (zero) or serial first 
 
-		replace [upd]( int i [opt], positional source, int q [opt], int j [opt] );	-- positional copy: at i (end), q (all) objs from source at j (zero) 
+		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t> copy
+		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt> conversion
 
-		replace<c> [upd]( int i [opt], serial<<c>> source, int q [opt] );			-- serial copy: at i (end), q (all) objs from source 
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#> copy
+		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#> conversion
 
+		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t> copy
+		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );		-- positional<xt> conversion
+
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t> copy
+		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial <xt> conversion
+
+	
+		-- replace one obj
+
+		replace [upd]( <<t>> obj );			-- last, copy 
+		replace<xt> [upd]( <<xt>> obj );	-- last, convert 
+
+		replace [upd]( int i, <<t>> obj );		-- at i, copy 
+		replace<xt> [upd]( int i, <<xt>> obj );	-- at i, convert 
+
+
+		-- replace from source: at i (last), q (max) objs, from positional j (zero) or serial first 
+
+		replace [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );				-- array<t> copy
+		replace<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] );			-- array<xt> conversion
+
+		replace<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );		-- array<t><#> copy
+		replace<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] );	-- array<xt><#> conversion
+
+		replace [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );			-- positional<t> copy
+		replace<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] );	-- positional<xt> conversion
+
+		replace<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );					-- serial<t> copy
+		replace<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] );				-- serial <xt> conversion
+
+		replace [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );		-- array<t> take
+		replace<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );-- array<t><#> take
+		replace [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );	-- positional<t> take
+		replace<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );			-- serial<t><c> take
+
+
+		-- delete 
+
+		delete [upd];	-- last obj
+
+		delete [upd]( int i, int q [opt] );	-- at i, q (1) objs
+
+
+		-- copy one obj to output
 		
-		copy [eval]( int i [opt] )( <<t>> obj );		-- 1 obj at i (last)
+		copy [eval]( int i [opt] )( <<t>> obj );		-- at i (last) to <t>
 
-		copy [eval]( int i, int q )( array<<t>> );		-- q objs at i 
+		copy<xt> [eval]( int i [opt] )( <<xt>> obj );	-- at i (last) to <xt>
 
-
-		delete [upd]( int i [opt] );					-- 1 obj at i (last)	
-
-		delete [upd]( int i, int q );					-- q objs at i 
 
 		
 		reserve [upd]( int q );							-- reserve memory for expansion
