@@ -58,7 +58,7 @@ type array<t> from positional<<t>>
 {
 	general method 
 	{
-		begin ( int reserve [opt] ); 
+		begin ( int reserve [opt] );					-- empty
 
 		begin ( array<<t>> other [upd] );				-- take 
 				
@@ -79,45 +79,45 @@ type array<t> from positional<<t>>
 
 	general method  -- <t> dependent
 	{
-		begin ( array<<t>> other );										-- array<t> 
-		begin<xt> ( array<<xt>> other ) with copier ( <xt> )( <t> );	
+		begin ( array<<t>> other );										-- array<t>, copy <t>
+		begin<xt> ( array<<xt>> other ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
 
-		begin<#> ( array<<t>><<#>> source );							-- array<t><#>
-		begin<xt><#> ( array<<xt>><<#>> source ) with copier ( <xt> )( <t> );
+		begin<#> ( array<<t>><<#>> source );									-- array<t><#>, copy <t>
+		begin<xt><#> ( array<<xt>><<#>> source ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
 
-		begin ( lot<<t>> source );										-- lot<t>
-		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );
+		begin ( lot<<t>> source );										-- lot<t>, copy<t>
+		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );		-- lot<xt>, convert <xt>
 
-		begin ( positional<<t>> source );								-- positional<t>
-		begin<xt> ( positional<<xt>> other ) with copier ( <xt> )( <t> );	
+		begin ( positional<<t>> source );									-- positional<t>, copy <t>
+		begin<xt> ( positional<<xt>> other ) with copier ( <xt> )( <t> );	-- positonal<xt>, convert <xt>
 
-		begin<c> ( serial<<t>><<c>> source );								-- serial<t>
-		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	
+		begin<c> ( serial<<t>><<c>> source );									-- serial<t><c>, copy <t>
+		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	-- serial<xt><c>, convert <xt>
 
 		begin ( medium [upd], expr fex )()( extra );				-- mediate
 		store [eval]( medium [upd], expr fex )()( extra );			-- mediate
 
 		-- insert at i (end), q (all) objs from source at positional j (zero) or serial first 
 
-		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );									-- array<t>, copy
-		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt>, copy
+		insert [upd]( int i [opt], array<<t>> source, int q [opt], int j [opt] );									-- array<t>, copy <t>
+		insert<xt> [upd]( int i [opt], array<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
 
-		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );									-- array<t><#>, copy
-		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt><#>, copy
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source, int q [opt], int j [opt] );									-- array<t><#>, copy <t>
+		insert<xt><#> [upd]( int i [opt], array<<xt>><<#>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- array<xt><#>, convert <xt>
 		
-		insert [upd]( int i [opt], lot<<t>> source, int q [opt], int j [opt] );										-- lot<t>, copy
-		insert<xt> [upd]( int i [opt], lot<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- lot<xt>, copy
+		insert [upd]( int i [opt], lot<<t>> source, int q [opt], int j [opt] );										-- lot<t>, copy <t>
+		insert<xt> [upd]( int i [opt], lot<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- lot<xt>, convert <xt>
 
-		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );									-- positional<t>, copy 
-		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- positional<xt>, copy
+		insert [upd]( int i [opt], positional<<t>> source, int q [opt], int j [opt] );									-- positional<t>, copy <t> 
+		insert<xt> [upd]( int i [opt], positional<<xt>> source, int q [opt], int j [opt] ) with copier ( <xt> )( <t> );	-- positional<xt>, convert <xt>
 
-		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );										-- serial<t><c>, copy 
-		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] ) with copier ( <xt> )( <t> );		-- serial<xt><c>, copy
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source, int q [opt] );										-- serial<t><c>, copy <t> 
+		insert<xt><c> [upd]( int i [opt], serial<<xt>><<c>> source, int q [opt] ) with copier ( <xt> )( <t> );		-- serial<xt><c>, convert <xt>
 
-		insert [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );				-- array<t>, take
-		insert<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );		-- array<t><#>, take
-		insert [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );		-- positional<t>, take
-		insert<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );					-- serial <t><c>, take
+		insert [upd]( int i [opt], array<<t>> source [upd], int q [opt], int j [opt] );				-- array<t>, take <t>
+		insert<#> [upd]( int i [opt], array<<t>><<#>> source [upd], int q [opt], int j [opt] );		-- array<t><#>, take <t>
+		insert [upd]( int i [opt], positional<<t>> source [upd], int q [opt], int j [opt] );		-- positional<t>, take <t>
+		insert<c> [upd]( int i [opt], serial<<t>><<c>> source [upd], int q [opt] );					-- serial <t><c>, take <t>
 
 
 		copy [eval]( int i [opt] )( <t> obj );									-- one obj at i (end) to output <t>
@@ -146,11 +146,15 @@ type array<t><#> from positional<<t>>
 	until the array is full or the source is exhausted.	If
 	the source is exhausted first, remaining objects are null.
 
+	Note: Source range can be limited by start index i and 
+	quantity q.  Default is i = 0 and q = max.
+
 	Most initiators depend on <t> copy or take.
 
-	Taking the contents of another fixed size array of the same 
-	type does not depend on <t> and leaves the other array with 
-	all objects null.
+	Note: The only initiator that doesn't require copy is the
+	same-type take-initiator.  Taking the contents of another
+	fixed size array of the same type does not depend on <t> 
+	and leaves the other array with all objects null.
 }}
 {
 	general 
@@ -168,24 +172,25 @@ type array<t><#> from positional<<t>>
 	{
 		begin ( <t> seed );						-- copy seed to all
 
-		begin ( array<<t>><<#>> source );										-- array<t><#>, copy
-		begin<xt><#x> ( array<<xt>><<#x>> source ) with copier ( <xt> )( <t> );	-- array<xt><#x>, copy
+		begin ( array<<t>><<#>> source, int i [opt], int q [opt] );											-- array<t><#>, copy <t>
+		begin<xt><#x> ( array<<xt>><<#x>> source, int i [opt], int q [opt] ) with copier ( <xt> )( <t> );	-- array<xt><#x>, convert <xt>
 
-		begin ( array<<t>> source );										-- array<t>, copy
-		begin<xt> ( array<<xt>> source ) with copier ( <xt> )( <t> );		-- array<xt>, copy
+		begin ( array<<t>> source, int i [opt], int q [opt] );										-- array<t>, copy <t>
+		begin<xt> ( array<<xt>> source, int i [opt], int q [opt] ) with copier ( <xt> )( <t> );		-- array<xt>, convert <xt>
 
-		begin ( lot<<t>> source );											-- lot<t>, copy
-		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );			-- lot<xt>, copy
+		begin ( lot<<t>> source, int i [opt], int q [opt]  );										-- lot<t>, copy <t>
+		begin<xt> ( lot<<xt>> source, int i [opt], int q [opt] ) with copier ( <xt> )( <t> );		-- lot<xt>, convert <xt>
 
-		begin ( positional<<t>> source );									-- positional<t>, copy
-		begin<xt> ( positional<<xt>> source ) with copier ( <xt> )( <t> );	-- positional<xt>, copy
+		begin ( positional<<t>> source, int i [opt], int q [opt] );									-- positional<t>, copy <t>
+		begin<xt> ( positional<<xt>> source, int i [opt], int q [opt] ) with copier ( <xt> )( <t> );-- positional<xt>, convert <xt>
 
-		begin<c> ( serial<<t>><<c>> source );									-- serial<t><c>, copy
-		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	-- serial<xt><c>, copy
+		begin<c> ( serial<<t>><<c>> source, int q [opt] );										-- serial<t><c>, copy <t>
+		begin<xt><c> ( serial<<xt>><<c>> source, int q [opt] ) with copier ( <xt> )( <t> );		-- serial<xt><c>, convert <xt>
 
-		begin ( array<<t>> source [upd] );						-- array<t>, take
-		begin ( positional<<t>> source [upd] );					-- positional<t>, take
-		begin<c> ( serial<<t>><<c>> source [upd] );				-- serial<t><c>, take
+		begin ( array<<t>> source [upd], int i [opt], int q [opt] );			-- array<t>, take <t>
+		begin<#> ( array<<t>><<#>> source [upd], int i [opt], int q [opt] );	-- array<t><#>, take <t>
+		begin ( positional<<t>> source [upd], int i [opt], int q [opt] );		-- positional<t>, take <t>
+		begin<c> ( serial<<t>><<c>> source [upd], int q [opt] );				-- serial<t><c>, take <t>
 
 		begin ( medium [upd], expr fex )()( extra );			-- mediate
 		store ( medium [upd], expr fex )()( extra );			-- mediate
