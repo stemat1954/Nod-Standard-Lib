@@ -11,7 +11,7 @@ page array in AlphaByNod
 	<t> is the symbolic object type.
 
 	An array can be configured for any type <t> but some
-	methods are type dependent.
+	(many) methods are type dependent.
 
 	An array is portable if <t> is portable.  <t> formats
 	are given as extras.
@@ -21,6 +21,22 @@ page array in AlphaByNod
 	If an array is not fixed size, objects can be added
 	and deleted.
 
+	Most initiators depend on <t> copy or take.
+
+	Note: The only initiator that doesn't require copy is the
+	same-type take-initiator.  Taking the contents of another
+	array of the same type doesn't depend on <t> and leaves
+	the other array in a default initialized state.
+
+	Initiating with a source transfers objects from the 
+	source until the array is full or the source is exhaust-
+	ed.
+
+	Note: Source range can be limited by start index i and 
+	quantity q.  Default is i = 0 and q = max. A resizable 
+	array doesn't get full. If source is exhausted before a
+	fixed size array is full, remaining objects are null.
+
 	Methods that require a given index quit if the index 
 	is invalid. A valid index is between zero and count
 	(inclusive).  index = count is a valid insertion index.
@@ -29,9 +45,6 @@ page array in AlphaByNod
 	from serial<t><int>.  Thus, they can be iterated in a 
 	for-each loop.
 
-	Any serial<t> collection can be used as a source for 
-	array objects.
-
 	Note:  See alpha\lot<t> as an alternative for large 
 	collections	of compatible objects.
 }}
@@ -39,9 +52,6 @@ page array in AlphaByNod
 
 type array<t> from positional<<t>> 
 {{
-	Taking the contents of another array leaves the other
-	array empty.
-
 	:insert always works provided there is available memory
 	(and index is valid).
 	
@@ -79,19 +89,19 @@ type array<t> from positional<<t>>
 
 	general method  -- <t> dependent
 	{
-		begin ( array<<t>> other );										-- array<t>, copy <t>
-		begin<xt> ( array<<xt>> other ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
+		begin ( array<<t>> source, int i [opt], int q [opt] );			-- array<t>, copy <t>
+		begin<xt> ( array<<xt>> source ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
 
-		begin<#> ( array<<t>><<#>> source );									-- array<t><#>, copy <t>
+		begin<#> ( array<<t>><<#>> source, int i [opt], int q [opt] );			-- array<t><#>, copy <t>
 		begin<xt><#> ( array<<xt>><<#>> source ) with copier ( <xt> )( <t> );	-- array<xt>, convert <xt>
 
-		begin ( lot<<t>> source );										-- lot<t>, copy<t>
+		begin ( lot<<t>> source, int i [opt], int q [opt] );			-- lot<t>, copy<t>
 		begin<xt> ( lot<<xt>> source ) with copier ( <xt> )( <t> );		-- lot<xt>, convert <xt>
 
-		begin ( positional<<t>> source );									-- positional<t>, copy <t>
+		begin ( positional<<t>> source, int i [opt], int q [opt] );			-- positional<t>, copy <t>
 		begin<xt> ( positional<<xt>> other ) with copier ( <xt> )( <t> );	-- positonal<xt>, convert <xt>
 
-		begin<c> ( serial<<t>><<c>> source );									-- serial<t><c>, copy <t>
+		begin<c> ( serial<<t>><<c>> source, int i [opt], int q [opt] );									-- serial<t><c>, copy <t>
 		begin<xt><c> ( serial<<xt>><<c>> source ) with copier ( <xt> )( <t> );	-- serial<xt><c>, convert <xt>
 
 		begin ( medium [upd], expr fex )()( extra );				-- mediate
@@ -141,27 +151,13 @@ type array<t> from positional<<t>>
 type array<t><#> from positional<<t>>
 {{
 	Fixed size array.
-
-	Initiating with a source transfers objects from the source
-	until the array is full or the source is exhausted.	If
-	the source is exhausted first, remaining objects are null.
-
-	Note: Source range can be limited by start index i and 
-	quantity q.  Default is i = 0 and q = max.
-
-	Most initiators depend on <t> copy or take.
-
-	Note: The only initiator that doesn't require copy is the
-	same-type take-initiator.  Taking the contents of another
-	fixed size array of the same type does not depend on <t> 
-	and leaves the other array with all objects null.
 }}
 {
 	general 
 	{
 		begin;									-- all objects null
 		
-		begin ( array<<t>><<#>> other [upd] );	-- take other 
+		begin ( array<<t>><<#>> other [upd] );	-- take 
 
 		count ()( int q );						-- not abstract
 
